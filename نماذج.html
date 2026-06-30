@@ -1,0 +1,862 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نظام النماذج الإلكترونية الموحد</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f5f5f5;
+            margin: 0;
+            padding: 20px;
+        }
+        
+        /* شريط أزرار التنقل بين الصفحات */
+        .navigation-tabs {
+            max-width: 850px;
+            margin: 0 auto 15px auto;
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+        }
+        .tab-button {
+            flex: 1;
+            padding: 12px 10px;
+            background-color: #e2e8f0;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            font-weight: bold;
+            font-size: 14px;
+            cursor: pointer;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+        .tab-button:hover {
+            background-color: #cbd5e1;
+        }
+        .tab-button.active {
+            background-color: #2b6cb0;
+            color: white;
+            border-color: #2b6cb0;
+        }
+
+        /* حاويات الصفحات */
+        .page-content {
+            display: none;
+        }
+        .page-content.active {
+            display: block;
+        }
+
+        .form-container {
+            max-width: 850px;
+            background-color: #ffffff;
+            margin: 0 auto;
+            padding: 30px;
+            border: 1px solid #ccc;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        /* الهيدر العلوي الموحد */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        .header-right {
+            text-align: center;
+            font-size: 13px;
+            font-weight: bold;
+            line-height: 1.6;
+            width: 30%;
+        }
+        .header-center {
+            text-align: center;
+            width: 40%;
+        }
+        .header-center img {
+            max-height: 70px;
+            display: block;
+            margin: 5px auto;
+        }
+        .header-left {
+            font-size: 13px;
+            line-height: 2;
+            width: 30%;
+            text-align: left;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+        }
+        .header-field {
+            display: flex;
+            width: 100%;
+            align-items: center;
+            justify-content: flex-end;
+            margin-bottom: 4px;
+        }
+        .header-field label {
+            font-weight: bold;
+            margin-left: 5px;
+            white-space: nowrap;
+            color: #000;
+        }
+        .header-input {
+            flex: 1;
+            border: none;
+            border-bottom: 1px dotted #000;
+            background: transparent;
+            font-family: inherit;
+            font-size: 15px;
+            font-weight: 600;
+            color: #1e40af;
+            padding: 0 5px;
+            outline: none;
+            text-align: right;
+        }
+        .basmala {
+            font-weight: bold;
+            font-size: 16px;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        /* الإطار الرئيسي الأزرق للنموذج */
+        .main-form-box {
+            border: 2px solid #2b6cb0;
+            border-radius: 8px;
+            padding: 20px;
+            position: relative;
+            margin-top: 10px;
+        }
+        .form-title-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        /* تصميم الجداول والمقاطع الجانبية */
+        .section-wrapper {
+            display: flex;
+            margin-bottom: 15px;
+            border: 1px solid #000;
+        }
+        .section-title-side {
+            width: 40px;
+            background-color: #ffffff;
+            color: #000;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            writing-mode: vertical-rl;
+            text-orientation: mixed;
+            transform: rotate(180deg);
+            border-left: 1px solid #000;
+            padding: 5px;
+            text-align: center;
+            font-size: 15px;
+        }
+        .section-content {
+            flex: 1;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            table-layout: fixed;
+        }
+        td, th {
+            border: 1px solid #000;
+            padding: 8px 10px;
+            font-size: 13px;
+            vertical-align: middle;
+            word-wrap: break-word;
+        }
+        .bg-gray {
+            background-color: #e2e8f0;
+            font-weight: bold;
+        }
+        
+        .input-cell {
+            padding: 6px 10px !important;
+            vertical-align: middle;
+            background-color: #ffffff;
+        }
+        
+        input[type="text"] {
+            width: 100%;
+            border: none;
+            outline: none !important;
+            box-shadow: none !important;
+            background: transparent !important;
+            font-size: 15px; 
+            font-weight: 600; 
+            color: #1e40af; 
+            font-family: inherit;
+            padding: 2px 0; 
+            margin: 0;
+            box-sizing: border-box;
+            display: inline-block;
+        }
+
+        .inline-input {
+            border: none;
+            border-bottom: 1px dotted #1e40af !important;
+            color: #1e40af;
+            font-weight: bold;
+            font-size: 15px;
+            padding: 0 5px;
+            background: transparent;
+            outline: none;
+            text-align: center;
+        }
+
+        .checkbox-label {
+            font-weight: bold; 
+            font-size: 14px; 
+            cursor: pointer;
+            vertical-align: middle;
+        }
+        input[type="checkbox"] {
+            cursor: pointer;
+            vertical-align: middle;
+            margin-left: 4px;
+            transform: scale(1.1);
+        }
+
+        .iqrar-text {
+            padding: 12px;
+            font-size: 13px;
+            line-height: 1.8;
+        }
+        .iqrar-list {
+            margin: 5px 0;
+            padding-right: 20px;
+            list-style-type: circle;
+        }
+        .iqrar-list li {
+            margin-bottom: 7px;
+        }
+
+        .note-red {
+            color: red;
+            font-size: 11px;
+            font-weight: bold;
+            display: block;
+            margin-top: 4px;
+            line-height: 1.3;
+        }
+
+        /* تنسيقات بنود عقد العمل */
+        .contract-text {
+            font-size: 14px;
+            line-height: 1.8;
+            text-align: justify;
+            color: #000;
+        }
+        .contract-row {
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 5px;
+        }
+        .clause-list {
+            margin: 10px 0;
+            padding-right: 20px;
+            list-style-type: none;
+        }
+        .clause-list li {
+            margin-bottom: 10px;
+            text-align: justify;
+            line-height: 1.8;
+        }
+
+        .footer-info {
+            margin-top: 20px;
+            border-top: 1px solid #ccc;
+            padding-top: 10px;
+            font-size: 11px;
+            text-align: center;
+            color: #4a5568;
+            line-height: 1.5;
+        }
+    </style>
+</head>
+<body>
+
+<div class="navigation-tabs">
+    <button class="tab-button active" onclick="switchPage('page1')">الصفحة 1 (تعديل اسم صاحب العمل)</button>
+    <button class="tab-button" onclick="switchPage('page2')">الصفحة 2 (طلب خاص بالوافد)</button>
+    <button class="tab-button" onclick="switchPage('page3')">الصفحة 3 (عقد العمل)</button>
+    <button class="tab-button" onclick="switchPage('page4')">الصفحة 4 (إفادة العامل)</button>
+    <button class="tab-button" onclick="switchPage('page5')">الصفحة 5(فادة صاحب العمل)</button>
+</div>
+
+<div id="page1" class="page-content active">
+    <div class="form-container">
+        <div class="header">
+            <div class="header-right">المملكة العربية السعودية<br>وزارة الموارد البشرية والتنمية الاجتماعية<br><br>الرمز (278)</div>
+            <div class="header-center"><div class="basmala">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div><img src="شعار الوزارة.jpeg" alt="شعار الوزارة"></div>
+            <div class="header-left">
+                <div class="header-field"><label>الرقم:</label><input type="text" class="header-input"></div>
+                <div class="header-field"><label>التاريخ:</label><input type="text" class="header-input"></div>
+                <div class="header-field"><label>المرفقات:</label><input type="text" class="header-input"></div>
+            </div>
+        </div>
+
+        <div class="main-form-box">
+            <div class="form-title-top">
+                <div>نموذج رقم (1)</div>
+                <div style="font-size: 16px; font-weight: bold;">نموذج تعديل اسم صاحب العمل</div>
+                <div></div>
+            </div>
+
+            <div class="section-wrapper">
+                <div class="section-title-side">العامل</div>
+                <div class="section-content">
+                    <table>
+                        <tr>
+                            <td class="bg-gray" style="width: 15%;">الاسم</td>
+                            <td class="input-cell" style="width: 45%;"><input type="text"></td>
+                            <td class="bg-gray" style="width: 15%;">رقم الإقامة</td>
+                            <td class="input-cell" style="width: 25%;"><input type="text"></td>
+                        </tr>
+                        <tr>
+                            <td class="bg-gray">الجنسية</td>
+                            <td class="input-cell"><input type="text"></td>
+                            <td class="bg-gray">المهنة</td>
+                            <td class="input-cell"><input type="text"></td>
+                        </tr>
+                        <tr>
+                            <td class="bg-gray">رقم الجوال المرتبط في (أبشر)</td>
+                            <td class="input-cell" colspan="3"><input type="text"></td>
+                        </tr>
+                        <tr>
+                            <td class="bg-gray">اسم صاحب العمل الحالي (المتوفى)</td>
+                            <td class="input-cell"><input type="text"></td>
+                            <td class="bg-gray">رقم الهوية</td>
+                            <td class="input-cell"><input type="text"></td>
+                        </tr>
+                        <tr>
+                            <td class="bg-gray" colspan="4" style="text-align: center; font-weight: bold;">إقــــــــرار</td>
+                        </tr>
+                        <tr>
+                            <td colspan="4" class="iqrar-text">لا يوجد مخالفات مرورية أو إيقاف خدمات تمنع من استكمالي لإجراءات نقل الخدمة.</td>
+                        </tr>
+                        <tr>
+                            <td class="bg-gray">توقيع العامل: <span class="note-red">(عند الحضور)</span></td>
+                            <td class="input-cell"><input type="text"></td>
+                            <td class="bg-gray">التاريخ:</td>
+                            <td class="input-cell"><input type="text" style="text-align: center;" placeholder="   /   / 144هـ"></td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+
+            <div class="section-wrapper">
+                <div class="section-title-side">وحدة الأشراف</div>
+                <div class="section-content">
+                    <table>
+                        <tr>
+                            <td class="bg-gray" colspan="4" style="text-align: center; font-weight: bold;">موافقة العامل على نقل خدماته لصاحب العمل الجديد</td>
+                        </tr>
+                        <tr class="bg-gray" style="text-align: center;">
+                            <td>بصمة العامل <span class="note-red">(عند الحضور)</span></td>
+                            <td>توقيع العامل <span class="note-red">(عند الحضور)</span></td>
+                            <td>الموظف المختص</td>
+                            <td>التوقيع <span class="note-red">(عند الحضور)</span></td>
+                        </tr>
+                        <tr style="height: 75px;">
+                            <td class="input-cell" style="text-align: center;"><div style="border: 1px dashed #94a3b8; width: 80px; height: 55px; margin: 0 auto; background-color: #fafafa;"></div></td>
+                            <td class="input-cell"><input type="text"></td>
+                            <td class="input-cell"><input type="text"></td>
+                            <td class="input-cell"><input type="text"></td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+
+            <div class="section-wrapper">
+                <div class="section-title-side" style="font-size: 13px;">صاحب العمل الجديد</div>
+                <div class="section-content">
+                    <table>
+                        <tr>
+                            <td class="bg-gray" style="width: 15%;">الاسم</td>
+                            <td class="input-cell" style="width: 45%;"><input type="text"></td>
+                            <td class="bg-gray" style="width: 15%;">رقم الهوية</td>
+                            <td class="input-cell" style="width: 25%;"><input type="text"></td>
+                        </tr>
+                        <tr>
+                            <td class="bg-gray">صفته</td>
+                            <td colspan="3" class="input-cell">
+                                <input type="checkbox" id="warith"> <label for="warith" class="checkbox-label">أحد الورثة</label>
+                                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                                <input type="checkbox" id="ghair-warith"> <label for="ghair-warith" class="checkbox-label">من غير الورثة</label>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="bg-gray">رقم الجوال المرتبط في (أبشر)</td>
+                            <td class="input-cell" colspan="3"><input type="text"></td>
+                        </tr>
+                        <tr>
+                            <td class="bg-gray" colspan="4" style="text-align: center; font-weight: bold;">إقــــــــرار</td>
+                        </tr>
+                        <tr>
+                            <td colspan="4" class="iqrar-text">
+                                <ul class="iqrar-list">
+                                    <li>لا توجد مخالفات مرورية أو إيقاف خدمات تمنع من استكمالي لأجراء نقل الخدمة</li>
+                                    <li>لا توجد لدي تأشيرات عمالة منزلية ولا توجد عمالة منزلية في طريق القدوم حتى تاريخه</li>
+                                    <li>يوجد لدى عدد من العمالة المنزلية على رأس العمل ( <input type="text" class="inline-input" style="width: 50px;"> ) حسب برنت الجوازات المرفق</li>
+                                    <li>عدم الممانعة من نقل خدمات العامل المذكور أعلاه إلى خدماتي كما أتعهد بسداد رسوم النقل</li>
+                                    <li>توفر حساب في منصة مساند</li>
+                                </ul>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="bg-gray">التوقيع: <span class="note-red">(عند الحضور)</span></td>
+                            <td class="input-cell"><input type="text"></td>
+                            <td class="bg-gray">صفته:</td>
+                            <td class="input-cell"><input type="text"></td>
+                        </tr>
+                        <tr>
+                            <td class="bg-gray">التاريخ:</td>
+                            <td class="input-cell" colspan="3"><input type="text" style="text-align: center;" placeholder="   /   / 144هـ"></td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+
+            <div class="section-wrapper" style="margin-bottom: 0;">
+                <div class="section-title-side">مقدم الطلب</div>
+                <div class="section-content">
+                    <table>
+                        <tr>
+                            <td class="bg-gray" style="width: 15%;">الاسم</td>
+                            <td class="input-cell" colspan="3"><input type="text"></td>
+                        </tr>
+                        <tr>
+                            <td class="bg-gray">صفته</td>
+                            <td class="input-cell"><input type="checkbox" id="nafsahu"> <label for="nafsahu" class="checkbox-label">نفسه</label></td>
+                            <td class="input-cell" colspan="2"><input type="checkbox" id="wakeel"> <label for="wakeel" class="checkbox-label">وكيل شرعي</label></td>
+                        </tr>
+                        <tr>
+                            <td class="bg-gray">رقم الجوال</td>
+                            <td class="input-cell"><input type="text"></td>
+                            <td class="bg-gray">رقم جوال آخر</td>
+                            <td class="input-cell"><input type="text"></td>
+                        </tr>
+                        <tr>
+                            <td class="bg-gray">رقم جوال مقدم الطلب</td>
+                            <td class="input-cell"><input type="text"></td>
+                            <td class="bg-gray">التوقيع: <span class="note-red">(عند الحضور)</span></td>
+                            <td class="input-cell"><input type="text"></td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="page2" class="page-content">
+    <div class="form-container">
+        <div class="header">
+            <div class="header-right">المملكة العربية السعودية<br>وزارة الموارد البشرية والتنمية الاجتماعية<br><br>الرمز (278)</div>
+            <div class="header-center"><div class="basmala">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div><img src="شعار الوزارة.jpeg" alt="شعار الوزارة"></div>
+            <div class="header-left">
+                <div class="header-field"><label>الرقم:</label><input type="text" class="header-input"></div>
+                <div class="header-field"><label>التاريخ:</label><input type="text" class="header-input"></div>
+                <div class="header-field"><label>المرفقات:</label><input type="text" class="header-input"></div>
+            </div>
+        </div>
+
+        <div class="main-form-box">
+            <div class="form-title-top">
+                <div>نموذج رقم (2)</div>
+                <div style="font-size: 16px; font-weight: bold;">نموذج تقديم طلب خاص بالوافد/ة</div>
+                <div></div>
+            </div>
+            
+            <div style="display: flex; justify-content: space-around; margin: 15px 0; padding: 10px; border: 1px dashed #2b6cb0; background-color: #f8fafc;">
+                <div><input type="checkbox" id="p2_main_khurooj"> <label for="p2_main_khurooj" class="checkbox-label" style="font-size: 15px; color: #1e40af;"> خروج نهائي</label></div>
+                <div><input type="checkbox" id="p2_main_naql"> <label for="p2_main_naql" class="checkbox-label" style="font-size: 15px; color: #1e40af;"> نقل خدمات</label></div>
+            </div>
+
+            <div style="font-weight: bold; font-size: 14px; margin-bottom: 15px; color: #334155;">
+                إلى وحدة الأشراف على توظيف العمالة المنزلية بالخبر:<br>
+                السلام عليكم ورحمة الله وبركاته وبعد ،،
+            </div>
+
+            <div class="section-wrapper">
+                <div class="section-title-side" style="background-color: #1e40af; color: white;">بيانات الوافد</div>
+                <div class="section-content">
+                    <table>
+                        <tr>
+                            <td class="bg-gray" style="width: 15%;">أتقدم لكم أنا الوافد/ة</td>
+                            <td class="input-cell" style="width: 45%;"><input type="text"></td>
+                            <td class="bg-gray" style="width: 15%;">الجنسية</td>
+                            <td class="input-cell" style="width: 25%;"><input type="text"></td>
+                        </tr>
+                        <tr>
+                            <td class="bg-gray">المهنة</td>
+                            <td class="input-cell"><input type="text"></td>
+                            <td class="bg-gray">رقم الإقامة</td>
+                            <td class="input-cell"><input type="text"></td>
+                        </tr>
+                        <tr>
+                            <td class="bg-gray">رقم جواز السفر</td>
+                            <td class="input-cell" colspan="3"><input type="text"></td>
+                        </tr>
+                        <tr>
+                            <td class="bg-gray">وذلك بطلب الموافقة على</td>
+                            <td class="input-cell" colspan="3">
+                                <input type="checkbox" id="p2_sub_khurooj"> <label for="p2_sub_khurooj" class="checkbox-label"> خروج نهائي</label>
+                                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                                <input type="checkbox" id="p2_sub_naql"> <label for="p2_sub_naql" class="checkbox-label"> نقل خدمات</label>
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+
+            <div class="section-wrapper">
+                <div class="section-title-side" style="background-color: #059669; color: white;">إقرار الوافد</div>
+                <div class="section-content">
+                    <table>
+                        <tr>
+                            <td colspan="4" class="iqrar-text" style="background-color: #f0fdf4; font-weight: bold; text-align: center; border-bottom: 1px solid #000;">
+                                بموجبه اقر بأنني استلمت كافة حقوقي المالية من رواتب وإجازات ولا أطالب صاحب العمل الحالي بأي مبالغ أو حقوق وهذا قرار مني بذلك.
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="bg-gray" style="width: 15%;">الاسم</td>
+                            <td class="input-cell" style="width: 45%;"><input type="text"></td>
+                            <td class="bg-gray" rowspan="3" style="width: 15%; text-align: center;">البصمة <span class="note-red">(عند الحضور)</span></td>
+                            <td rowspan="3" style="width: 25%; text-align: center;">
+                                <div style="border: 1px dashed #94a3b8; width: 100px; height: 65px; margin: 0 auto; background-color: #fafafa;"></div>
+                            </td>
+                        </tr>
+                        <tr><td class="bg-gray">رقم الإقامة</td><td class="input-cell"><input type="text"></td></tr>
+                        <tr><td class="bg-gray">رقم الجوال</td><td class="input-cell"><input type="text"></td></tr>
+                        <tr>
+                            <td class="bg-gray">توقيع الوافد <span class="note-red">(عند الحضور)</span></td>
+                            <td class="input-cell"><input type="text"></td>
+                            <td class="bg-gray">التاريخ</td>
+                            <td class="input-cell"><input type="text" style="text-align: center;" placeholder="   /   / 144هـ"></td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+
+            <div class="section-wrapper" style="margin-bottom: 0;">
+                <div class="section-title-side" style="background-color: #cb2d3e; color: white; font-size: 13px;">الموظف المختص</div>
+                <div class="section-content">
+                    <table>
+                        <tr><td colspan="4" class="bg-gray" style="text-align: center; color: #b91c1c;">صادق على حضور الوافد وصحة توقيعه</td></tr>
+                        <tr>
+                            <td class="bg-gray" style="width: 15%;">اسم الموظف</td>
+                            <td class="input-cell" style="width: 35%;"><input type="text"></td>
+                            <td class="bg-gray" style="width: 15%;">التوقيع</td>
+                            <td class="input-cell" style="width: 35%;"><input type="text"></td>
+                        </tr>
+                        <tr>
+                            
+                            <td class="bg-gray">التاريخ</td>
+                            <td class="input-cell" colspan="3"><input type="text" style="text-align: center;" placeholder="   /   / 144هـ"></td>
+                        </tr>
+                    </table>
+                    <table style="width: 100%; border-collapse: collapse;">
+    <!-- العنوان الرئيسي للطرفين -->
+    <tr>
+        <th colspan="2" style="text-align: center; background-color: #f2f2f2;">الطرف الأول</th>
+        <th colspan="2" style="text-align: center; background-color: #f2f2f2;">الطرف الثاني (عامل/ة منزلي)</th>
+    </tr>
+    <!-- سطر الاسم -->
+    <tr>
+        <td style="width: 15%;">الاسم</td>
+        <td style="width: 35%;"><input type="text"></td>
+        <td style="width: 15%;">الاسم</td>
+        <td style="width: 35%;"><input type="text"></td>
+    </tr>
+    <!-- سطر السجل المدني والإقامة -->
+    <tr>
+        <td>السجل المدني</td>
+        <td><input type="text"></td>
+        <td>رقم الإقامة</td>
+        <td><input type="text"></td>
+    </tr>
+    <!-- سطر العنوان ورقم الجواز -->
+    <tr>
+        <td>العنوان</td>
+        <td><input type="text"></td>
+        <td>رقم الجواز</td>
+        <td><input type="text"></td>
+    </tr>
+    <!-- سطر الجوال -->
+    <tr>
+        <td>الجوال</td>
+        <td><input type="text"></td>
+        <td>الجوال</td>
+        <td><input type="text"></td>
+    </tr>
+</table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="page3" class="page-content">
+    <div class="form-container">
+        <div class="header">
+            <div class="header-right">المملكة العربية السعودية<br>وزارة الموارد البشرية والتنمية الاجتماعية<br><br>الرمز (278)</div>
+            <div class="header-center"><div class="basmala">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div><img src="شعار الوزارة.jpeg" alt="شعار الوزارة"></div>
+            <div class="header-left">
+                <div class="header-field"><label>الرقم:</label><input type="text" class="header-input"></div>
+                <div class="header-field"><label>التاريخ:</label><input type="text" class="header-input"></div>
+                <div class="header-field"><label>المرفقات:</label><input type="text" class="header-input"></div>
+            </div>
+        </div>
+
+        <div class="main-form-box" style="border-color: #475569;">
+            <div style="text-align: center; font-size: 18px; font-weight: bold; margin-bottom: 20px; text-decoration: underline;">عقد عمل</div>
+            
+            <div class="contract-text">
+                <div class="contract-row">
+                    <span>تم الاتفاق بين</span>
+                    <strong style="color:#000;">الطرف الأول:</strong>
+                    <input type="text" class="inline-input" style="width: 330px;" placeholder="   ">
+                    <span>نموذج رقم (3)</span>
+                </div>
+                
+                <div class="contract-row">
+                    <span>الجنسية:</span>
+                    <input type="checkbox" id="p3_saudi"> <label for="p3_saudi" class="checkbox-label">سعودي</label>
+                    <input type="checkbox" id="p3_other"> <label for="p3_other" class="checkbox-label">أخرى:</label>
+                    <input type="text" class="inline-input" style="width: 150px;">
+                    <span>رقم البطاقة:</span>
+                    <input type="text" class="inline-input" style="width: 250px;">
+                </div>
+
+                <div class="contract-row" style="margin-top: 15px;">
+                    <strong style="color:#000;">والطرف الثاني:</strong>
+                    <input type="text" class="inline-input" style="width: 630px;" placeholder="    ">
+                </div>
+
+                <div class="contract-row">
+                    <span>الجنسية:</span> <input type="text" class="inline-input" style="width: 140px;">
+                    <span>جواز رقم:</span> <input type="text" class="inline-input" style="width: 140px;">
+                    <span>رقم الإقامة:</span> <input type="text" class="inline-input" style="width: 140px;">
+                    <span>تاريخ:</span> <input type="text" class="inline-input" style="width: 100px;" placeholder="  /  / 144هـ">
+                </div>
+
+                <div style="font-weight: bold; margin: 15px 0 10px 0; border-bottom: 1px solid #ccc; padding-bottom: 5px;">
+                    تم الاتفاق والتراضي بين الطرفين أعلاه وهما بأتم الأوصاف المعتبرة على الالتزام بالعقد التالي:
+                </div>
+
+                <ol class="clause-list">
+                    <li>1. قبل الطرف الثاني العمل لدى الطرف الأول بمهنة ( <input type="text" class="inline-input" style="width: 150px;"> ) براتب شهري قدره ( <input type="text" class="inline-input" style="width: 100px;"> ) ريال سعودي يدفع نهاية كل شهر بتاريخ <input type="text" class="inline-input" style="width: 80px;">.</li>
+                    <li>2. يعطي الطرف الأول الطرف الثاني إجازة يوم واحد في الأسبوع وحسب نظام وزارة العمل السعودي.</li>
+                    <li>3. لا يجوز للطرف الأول أن يكلف الطرف الثاني بعمل غير المتفق عليه أو بالعمل لدى الغير.</li>
+                    <li>4. تنظيم علاقة العمل بين الطرفين بعقد مكتوب ويعتمد النص العربي (نظام وزارة الموارد البشرية) ويحرر العقد من ثلاثة نسخ يحتفظ الطرفين بنسخة ولمكتب الاستقدام نسخة وللجهات المختصة أن وجد صورة.</li>
+                    <li>5. مدة هذا العقد سنتان تبدأ من <input type="text" class="inline-input" style="width: 40px;"> / <input type="text" class="inline-input" style="width: 40px;"> / 144هـ للطرف الثاني مقرر عمله ومباشرته العمل بالمملكة العربية السعودية.</li>
+                    <li>6. يخضع الطرف الثاني لفترة تدريبية مدتها (90) يوم "ثلاثة شهور" ويكون خلالها تحت الاختبار حسب النظام المتبع بالمملكة العربية السعودية.</li>
+                    <li>7. على الطرف الأول أن يوفر للطرف الثاني المأكل والمشرب والمسكن والرعاية الصحية على نفقته الخاصة.</li>
+                    <li>8. يلتزم الطرف الأول أن يوفر للطرف الثاني السكن المناسب ويكون مستقلاً بنفس المنزل ولا يكون مشتركاً بأحد الأسرة للاستقلال بخصوصيته.</li>
+                    <li>9. على الطرف الأول فسح المجال للطرف الثاني بأن يتمتع بالراحة اليومية مدة لا تقل عن (9) ساعات يومياً أو بحسب ما يقره النظام لوزارة الموارد البشرية.</li>
+                    <li>10. على الطرف الأول ألا يؤجر أو يسمح للطرف الثاني بالعمل لحسابه الخاص.</li>
+                    <li>11. لا يجوز للطرف الأول الحسم من أجر الطرف الثاني وبما لا يتجاوز نصف الأجر في الحالات الآتية: 1. تكاليف ما أتلفه عمداً أو إهمالاً. 2. سلفة حصل عليها. 3. تنفيذ حكم قضائي أو قرار إداري صادر ضده مالم يكن قد نص في الحكم القضائي أو القرار الإداري أن الحسم يزيد على نصف الأجر.</li>
+                    <li>12. يتمتع الطرف الثاني بإجازة مدتها (30) يوماً كل سنتين وبمرتب شهر وتذكرة سفر ذهاب وإياب للبلد الذي قدم منه.</li>
+                    <li>13. يستحق الطرف الثاني إجازة مرضية مدفوعة الأجر لا تزيد مدتها على (30) يوم في السنة بموجب تقرير طبي يثبت حاجته إلى الإجازة وتقدم له الرعاية الصحية وفق الأنظمة والتعليمات النافذة.</li>
+                    <li>14. يخضع الطرف الثاني للقوانين بالمملكة العربية السعودية ونظام الموارد البشرية وأن يتقيد بجميع اللوائح والتعليمات المطبقة في الوقت الحاضر والمستقبل.</li>
+                    <li>15. إذا ترك الطرف الثاني العمل على الطرف الأول الإبلاغ عنه عن طريق الخدمات الإلكترونية في أبشر الخاص بصاحب العمل.</li>
+                    <li>16. إذا فسخ العقد أحد الطرفين لسبب غير مشروع وقبل انتهاء مدة العقد المتفق عليه (يتحمل الطرف الذي فسخ العقد جميع المصاريف المطلوبة وما تقره الجهات المختصة بالمملكة العربية السعودية).</li>
+                    <li>17. ينتهي العقد بين الطرفين بوفاة أحدهما (وإن رغبت الأسرة في استمرار بقاء الطرف الثاني تعين عليها مراجعة وزارة الموارد البشرية لتصحيح اسم صاحب العمل الجديد والجهات المختصة لعمل اللازم).</li>
+                    <li>18. يستحق الطرف الثاني مكافأة قيمتها (أجر شهر) إن أمضى في خدمة صاحب العمل أربع سنوات متتالية.</li>
+                    <li>19. يرجع الطرفين لجميع القرارات الوزارية وما يستجد من قرارات وتطبيقها لحفظ حقوق الطرفين.</li>
+                    <li>20. شروط أخرى يتفق عليها الطرفين: <input type="text" class="inline-input" style="width: 100%;"></li>
+                </ol>
+
+                <div style="border-top: 1px dotted #000; margin: 20px 0;"></div>
+
+                <table style="border: none;">
+                    <tr>
+                        <td style="border: none; width: 50%; padding: 0 10px; vertical-align: top;">
+                            <strong style="font-size: 14px;">الطرف الأول:</strong>
+                            <table style="border: none; margin-top: 5px;">
+                                <tr><td style="border:none;" class="bg-gray">الاسم:</td><td style="border:none;" class="input-cell"><input type="text"></td></tr>
+                                <tr><td style="border:none;" class="bg-gray">السجل المدني:</td><td style="border:none;" class="input-cell"><input type="text"></td></tr>
+                                <tr><td style="border:none;" class="bg-gray">العنوان:</td><td style="border:none;" class="input-cell"><input type="text"></td></tr>
+                                <tr><td style="border:none;" class="bg-gray">الجوال:</td><td style="border:none;" class="input-cell"><input type="text"></td></tr>
+                            </table>
+                        </td>
+                        <td style="border: none; width: 50%; padding: 0 10px; vertical-align: top;">
+                            <strong style="font-size: 14px;">الطرف الثاني (عامل/ـة منزلية):</strong>
+                            <table style="border: none; margin-top: 5px;">
+                                <tr><td style="border:none;" class="bg-gray">الاسم:</td><td style="border:none;" class="input-cell"><input type="text"></td></tr>
+                                <tr><td style="border:none;" class="bg-gray">الإقامة:</td><td style="border:none;" class="input-cell"><input type="text"></td></tr>
+                                <tr><td style="border:none;" class="bg-gray">رقم الجواز:</td><td style="border:none;" class="input-cell"><input type="text"></td></tr>
+                                <tr><td style="border:none;" class="bg-gray">الجوال:</td><td style="border:none;" class="input-cell"><input type="text"></td></tr>
+                            </table>
+                        </td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="page4" class="page-content">
+    <div class="form-container">
+        <div class="header">
+            <div class="header-right">المملكة العربية السعودية<br>وزارة الموارد البشرية والتنمية الاجتماعية<br><br>الرمز (278)</div>
+            <div class="header-center"><div class="basmala">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div><img src="شعار الوزارة.jpeg" alt="شعار الوزارة"></div>
+            <div class="header-left">
+                <div class="header-field"><label>الرقم:</label><input type="text" class="header-input"></div>
+                <div class="header-field"><label>التاريخ:</label><input type="text" class="header-input"></div>
+                <div class="header-field"><label>المرفقات:</label><input type="text" class="header-input"></div>
+            </div>
+        </div>
+
+        <div class="main-form-box" style="border-color: #2b6cb0;">
+            <div style="text-align: center; font-size: 18px; font-weight: bold; margin-bottom: 25px; color: #1e40af;">أفادة العامل</div>
+            
+            <div style="font-size: 15px; margin-bottom: 20px; line-height: 1.8;">
+                <div style="display: flex; justify-content: space-between; font-weight: bold; margin-bottom: 10px;">
+                    <span>السادة مكتب العمل بالخبر</span>
+                    <span>المحترمين</span>
+                </div>
+                <div style="font-weight: bold; margin-bottom: 20px;">السلام عليكم ورحمة الله وبركاته،،</div>
+
+                <div style="line-height: 2.3; font-size: 15px;">
+                    أتقدم أنا / <input type="text" class="inline-input" style="width: 350px;" placeholder="  ">
+                    الجنسية ( <input type="text" class="inline-input" style="width: 150px;" placeholder=" "> )
+                    إقامة رقم ( <input type="text" class="inline-input" style="width: 220px;" placeholder=" "> )
+                    بطلب نقل خدماتي من كفيلي السابقة المرحوم / <input type="text" class="inline-input" style="width: 350px;" placeholder="  ">
+                    الجنسية ( <input type="text" class="inline-input" style="width: 150px;" placeholder=" "> )
+                    هوية رقم ( <input type="text" class="inline-input" style="width: 220px;" placeholder="  "> )
+                    إلى كفالة المدعو / <input type="text" class="inline-input" style="width: 350px;" placeholder="  ">
+                    الجنسية ( <input type="text" class="inline-input" style="width: 150px;" placeholder="  "> )
+                    هوية رقم ( <input type="text" class="inline-input" style="width: 220px;" placeholder="   "> ).
+                </div>
+            </div>
+
+            <div style="margin-top: 30px; border-top: 1px dashed #cbd5e1; padding-top: 20px;">
+                <table style="width: 100%; border-collapse: collapse;">
+                    <tr>
+                        <td class="bg-gray" style="width: 20%; font-size: 14px;">الاسم:</td>
+                        <td class="input-cell" colspan="3"><input type="text" placeholder="  "></td>
+                    </tr>
+                    <tr>
+                        <td class="bg-gray" style="font-size: 14px;">
+                            التوقيع:
+                            <span class="note-red">(عند الحضور)</span>
+                        </td>
+                        <td class="input-cell" style="width: 35%;"><input type="text"></td>
+                        <td class="bg-gray" style="width: 15%; font-size: 14px; text-align: center;">التاريخ:</td>
+                        <td class="input-cell" style="width: 30%;"><input type="text" style="text-align: center;" placeholder="  "></td>
+                    </tr>
+                    <tr>
+                        <td class="bg-gray" style="font-size: 14px; vertical-align: middle;">
+                            البصمة:
+                            <span class="note-red">(عند الحضور)</span>
+                        </td>
+                        <td class="input-cell" style="padding: 10px !important;">
+                            <div style="border: 1px dashed #94a3b8; width: 120px; height: 60px; background-color: #fafafa; margin: 0;"></div>
+                        </td>
+                        <td class="bg-gray" style="font-size: 14px; text-align: center;">رقم الجوال:</td>
+                        <td class="input-cell"><input type="text" placeholder=""></td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+
+        <div class="footer-info">
+            ص.ب 21110 الرياض 11475 المملكة العربية السعودية | هاتف: 0115254000 | ccu@hrsd.gov.sa<br>
+            7962 الأمير مقرن بن عبدالعزيز - حي المغرزات الرياض 12484
+        </div>
+    </div>
+</div>
+
+<div id="page5" class="page-content">
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; padding: 50px; line-height: 2; }
+        .container { max-width: 800px; margin: auto; border: 1px solid #ccc; padding: 40px; }
+        h2 { text-align: center; text-decoration: underline; }
+        .content { margin-top: 30px; font-size: 20px; }
+        
+        /* النقاط باللون الأسود، والنص المكتوب باللون الأزرق */
+        .editable { 
+            border: none; 
+            border-bottom: 2px dotted black; /* نقاط سوداء */
+            outline: none; 
+            color: blue; /* النص المكتوب أزرق */
+            font-weight: bold; 
+            min-width: 200px; 
+            display: inline-block;
+            padding: 2px 8px;
+            cursor: text;
+        }
+        
+        .footer { margin-top: 50px; }
+        .field { margin-bottom: 15px; }
+        .note { color: red; font-size: 1.1em; margin-top: 20px; font-weight: bold; border-top: 1px solid #ccc; padding-top: 10px; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>إفادة صاحب العمل</h2>
+    
+    <p>السادة مكتب العمل بالخبر المحترمين</p>
+    <p>السلام عليكم ورحمة الله وبركاته،،</p>
+
+    <div class="content">
+        <p>أتقدم أنا / <span contenteditable="true" class="editable"></span></p>
+        <p>الجنسية: <span contenteditable="true" class="editable"></span></p>
+        
+        <p>بالهوية الوطنية رقم (<span contenteditable="true" class="editable"></span>) بطلب نقل خدمات الوافدة / <span contenteditable="true" class="editable"></span></p>
+        <p>(<span contenteditable="true" class="editable"></span>) الجنسية</p>
+        <p>إقامة رقم (<span contenteditable="true" class="editable"></span>)</p>
+        <p>من كفيلها السابق المرحوم / <span contenteditable="true" class="editable"></span></p>
+        <p>(<span contenteditable="true" class="editable"></span>) الجنسية</p>
+        <p>هوية رقم (<span contenteditable="true" class="editable"></span>)</p>
+    </div>
+
+    <div class="footer">
+        <div class="field">الاسم: <span contenteditable="true" class="editable"></span></div>
+        <div class="field">التوقيع: .....................................</div>
+        <div class="field">رقم الجوال: <span contenteditable="true" class="editable"></span></div>
+        
+        <div class="note">* ملاحظة: يرجى الحضور شخصياً للتوقيع على الإفادة.</div>
+    </div>
+</div>
+
+</body>
+</html>
+
+
+</body>
+</html>
+</div>
+
+<script>
+    function switchPage(pageId) {
+        document.querySelectorAll('.page-content').forEach(p => p.classList.remove('active'));
+        document.querySelectorAll('.tab-button').forEach(b => b.classList.remove('active'));
+        
+        document.getElementById(pageId).classList.add('active');
+        event.currentTarget.classList.add('active');
+    }
+</script>
+
+</body>
+</html>
